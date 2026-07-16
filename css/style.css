@@ -1,0 +1,274 @@
+@font-face {
+  font-family: "Hanken Grotesk";
+  src: url("../assets/fonts/HankenGrotesk-VariableFont_wght.ttf")
+    format("truetype");
+  font-display: swap;
+}
+
+/* 1. RESET & CSS VARIABLES */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  /* Colors */
+  --clr-red-400: hsl(0, 100%, 67%);
+  --clr-yellow-400: hsl(39, 100%, 56%);
+  --clr-green-400: hsl(166, 100%, 37%);
+  --clr-blue-400: hsl(234, 85%, 45%);
+
+  --clr-white: hsl(0, 0%, 100%);
+  --clr-pale-blue: hsl(221, 100%, 96%);
+  --clr-lavender-400: hsl(241, 100%, 89%);
+  --clr-dark-blue-800: hsl(224, 30%, 27%);
+  --clr-dark-blue-400: hsl(224, 30%, 60%);
+
+  /* Background Transparencies */
+  --bg-reaction: hsla(0, 100%, 67%, 0.08);
+  --bg-memory: hsla(39, 100%, 56%, 0.08);
+  --bg-verbal: hsla(166, 100%, 37%, 0.08);
+  --bg-visual: hsla(234, 85%, 45%, 0.08);
+
+  /* Gradients */
+  --grad-card: linear-gradient(hsl(252, 100%, 67%), hsl(241, 81%, 54%));
+  --grad-circle: linear-gradient(hsl(256, 72%, 46%), hsla(241, 72%, 46%, 0));
+}
+
+/* 2. GLOBAL / LAYOUT STYLES */
+body {
+  font-family: "Hanken Grotesk", sans-serif;
+  background-color: var(--clr-pale-blue);
+}
+
+.main-container {
+  min-height: 100vh;
+  display: grid;
+  place-content: center;
+}
+
+/* 3. BEM COMPONENT: RESULT-CARD (MOBILE) */
+.result-card {
+  display: flex;
+  flex-flow: column;
+  background-color: var(--clr-white);
+  width: 100%;
+  max-width: 23.4375rem;
+  box-shadow: 0 1.25rem 2.5rem rgba(0, 0, 0, 0.08);
+}
+
+/* --- RESULT SECTION --- */
+.result-card__result {
+  background: var(--grad-card);
+  color: var(--clr-white);
+  border-radius: 0 0 2.1875rem 2.1875rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.result-card__title {
+  font-size: 1.125rem;
+  color: var(--clr-dark-blue-800);
+  padding: 1.5rem 2rem;
+}
+
+.result-card__title--light {
+  color: var(--clr-lavender-400);
+  padding: 0.5rem;
+  margin: 1rem;
+}
+
+.result-card__score-box {
+  width: 8.75rem;
+  height: 8.75rem;
+  border-radius: 50%;
+  background: var(--grad-circle);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.result-card__score {
+  font-size: 3.5625rem;
+  font-weight: 800;
+  color: var(--clr-white);
+}
+
+.result-card__score-total {
+  font-size: 1rem;
+  color: var(--clr-lavender-400);
+}
+
+.result-card__heading {
+  font-size: 1.625rem;
+  font-weight: 500;
+  margin-block-start: 1.3125rem;
+}
+
+.result-card__description {
+  color: var(--clr-lavender-400);
+  padding: 0.4375rem 3.8125rem 2.5625rem;
+}
+
+/* --- SUMMARY SECTION --- */
+.result-card__summary {
+  display: flex;
+  flex-direction: column;
+}
+
+.result-card__summary-list {
+  list-style: none;
+  padding-inline: 2rem;
+}
+
+.result-card__summary-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem;
+  border-radius: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.result-card__category {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.result-card__icon {
+  display: block;
+}
+
+/* Modifier Colors for Items */
+.result-card__summary-item--reaction {
+  background-color: var(--bg-reaction);
+}
+.result-card__summary-item--reaction .result-card__category-title {
+  color: var(--clr-red-400);
+}
+
+.result-card__summary-item--memory {
+  background-color: var(--bg-memory);
+}
+.result-card__summary-item--memory .result-card__category-title {
+  color: var(--clr-yellow-400);
+}
+
+.result-card__summary-item--verbal {
+  background-color: var(--bg-verbal);
+}
+.result-card__summary-item--verbal .result-card__category-title {
+  color: var(--clr-green-400);
+}
+
+.result-card__summary-item--visual {
+  background-color: var(--bg-visual);
+}
+.result-card__summary-item--visual .result-card__category-title {
+  color: var(--clr-blue-400);
+}
+
+.result-card__score-detail {
+  color: var(--clr-dark-blue-400);
+}
+
+.result-card__score-value {
+  color: var(--clr-dark-blue-800);
+}
+
+/* Button */
+.result-card__button {
+  background: var(--clr-dark-blue-800);
+  margin: 1.25rem auto;
+  padding: 1.125rem 7.4375rem;
+  border-radius: 1.875rem;
+  color: var(--clr-white);
+  font-size: 1.1875rem;
+  font-weight: 500;
+  cursor: pointer;
+  border: none;
+  transition: background 0.3s ease;
+}
+
+.result-card__button:hover {
+  background: var(--grad-card);
+}
+
+/* 4. DESKTOP STYLES */
+@media (min-width: 37.5rem) {
+  /* 600px */
+  .result-card {
+    flex-direction: row;
+    max-width: 46rem;
+    border-radius: 2rem;
+  }
+
+  .result-card__result,
+  .result-card__summary {
+    width: 50%;
+  }
+
+  .result-card__result {
+    border-radius: 2rem;
+    padding: 2.5rem 3.375rem;
+    justify-content: space-between;
+  }
+
+  .result-card__title--light {
+    font-size: 1.5rem;
+    padding: 0;
+    margin: 0;
+  }
+
+  .result-card__score-box {
+    width: 12.5rem;
+    height: 12.5rem;
+  }
+
+  .result-card__score {
+    font-size: 4.5rem;
+  }
+
+  .result-card__score-total {
+    font-size: 1.125rem;
+  }
+
+  .result-card__heading {
+    font-size: 2rem;
+    margin-block-start: 0;
+  }
+
+  .result-card__description {
+    font-size: 1.125rem;
+    padding: 0;
+    line-height: 1.4;
+  }
+
+  .result-card__summary {
+    padding: 2.5rem;
+    justify-content: space-between;
+  }
+
+  .result-card__title {
+    font-size: 1.5rem;
+    padding: 0;
+    margin-bottom: 1.75rem;
+  }
+
+  .result-card__summary-list {
+    padding-inline: 0;
+  }
+
+  .result-card__button {
+    width: 100%;
+    padding: 1rem;
+    margin: 1.5rem 0 0 0;
+  }
+}

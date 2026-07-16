@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- displays site properly based on user's device -->
+
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="./assets/images/favicon-32x32.png"
+    />
+
+    <title>Frontend Mentor | Results summary component</title>
+    <!-- link -->
+    <link rel="stylesheet" href="css/style.css" />
+    <!-- Feel free to remove these styles or customise in your own stylesheet 👍 -->
+  </head>
+  <body>
+    <main class="main-container">
+      <article class="result-card">
+        <!-- قسم النتيجة -->
+        <section class="result-card__result">
+          <h2 class="result-card__title result-card__title--light">
+            Your Result
+          </h2>
+
+          <div class="result-card__score-box">
+            <span class="result-card__score">76</span>
+            <p class="result-card__score-total">of 100</p>
+          </div>
+
+          <h3 class="result-card__heading">Great</h3>
+          <p class="result-card__description">
+            You scored higher than 65% of the people who have taken these tests.
+          </p>
+        </section>
+
+        <!-- قسم الملخص -->
+        <section class="result-card__summary">
+          <h2 class="result-card__title">Summary</h2>
+
+          <ul class="result-card__summary-list">
+            <li
+              class="result-card__summary-item result-card__summary-item--reaction"
+            >
+              <div class="result-card__category">
+                <img
+                  src="assets/images/icon-reaction.svg"
+                  alt=""
+                  aria-hidden="true"
+                  class="result-card__icon"
+                />
+                <span class="result-card__category-title">Reaction</span>
+              </div>
+              <p class="result-card__score-detail">
+                <strong class="result-card__score-value">80</strong> / 100
+              </p>
+            </li>
+
+            <li
+              class="result-card__summary-item result-card__summary-item--memory"
+            >
+              <div class="result-card__category">
+                <img
+                  src="assets/images/icon-memory.svg"
+                  alt=""
+                  aria-hidden="true"
+                  class="result-card__icon"
+                />
+                <span class="result-card__category-title">Memory</span>
+              </div>
+              <p class="result-card__score-detail">
+                <strong class="result-card__score-value">92</strong> / 100
+              </p>
+            </li>
+
+            <li
+              class="result-card__summary-item result-card__summary-item--verbal"
+            >
+              <div class="result-card__category">
+                <img
+                  src="assets/images/icon-verbal.svg"
+                  alt=""
+                  aria-hidden="true"
+                  class="result-card__icon"
+                />
+                <span class="result-card__category-title">Verbal</span>
+              </div>
+              <p class="result-card__score-detail">
+                <strong class="result-card__score-value">61</strong> / 100
+              </p>
+            </li>
+
+            <li
+              class="result-card__summary-item result-card__summary-item--visual"
+            >
+              <div class="result-card__category">
+                <img
+                  src="assets/images/icon-visual.svg"
+                  alt=""
+                  aria-hidden="true"
+                  class="result-card__icon"
+                />
+                <span class="result-card__category-title">Visual</span>
+              </div>
+              <p class="result-card__score-detail">
+                <strong class="result-card__score-value">73</strong> / 100
+              </p>
+            </li>
+          </ul>
+
+          <button type="button" class="result-card__button">Continue</button>
+        </section>
+      </article>
+    </main>
+  </body>
+</html>
